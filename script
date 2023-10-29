@@ -1,0 +1,57 @@
+command.exec("add -i https://wnys1.com/20211027/8xn8gra1/index.m3u8 大英雄-01");
+command.exec("add -i https://wnys1.com/20211027/g2vgoyfv/index.m3u8 大英雄-02");
+command.exec("add -i https://wnys1.com/20211028/8agdi4ic/index.m3u8 大英雄-03");
+command.exec("add -i https://wnys1.com/20211028/wt3c6q6v/index.m3u8 大英雄-04");
+command.exec("add -i https://wnys1.com/20211028/dmlv1k99/index.m3u8 大英雄-05");
+command.exec("add -i https://wnys1.com/20211028/nn13lh5k/index.m3u8 大英雄-06");
+command.exec("add -i https://wnys1.com/20211028/wazzcm8h/index.m3u8 大英雄-07");
+command.exec("add -i https://wnys1.com/20211028/ba6ydpt9/index.m3u8 大英雄-08");
+command.exec("add -i https://wnys1.com/20211030/1vf5bian/index.m3u8 大英雄-09");
+command.exec("add -i https://wnys1.com/20211030/a6v25qt5/index.m3u8 大英雄-10");
+
+command.exec("add -i https://wnys1.com/20211030/gnh0m520/index.m3u8 大英雄-11");
+command.exec("add -i https://wnys1.com/20211030/hl5phtjm/index.m3u8 大英雄-12");
+command.exec("add -i https://wnys1.com/20211030/ocewmg23/index.m3u8 大英雄-13");
+command.exec("add -i https://wnys1.com/20211030/ctsa3wq6/index.m3u8 大英雄-14");
+command.exec("add -i https://wnys1.com/20211030/0hkjqeac/index.m3u8 大英雄-15");
+command.exec("add -i https://wnys1.com/20211030/7rj9hfo6/index.m3u8 大英雄-16");
+command.exec("add -i https://wnys1.com/20211030/7jlrknzs/index.m3u8 大英雄-17");
+command.exec("add -i https://wnys1.com/20211030/z20xzx4t/index.m3u8 大英雄-18");
+command.exec("add -i https://wnys1.com/20211030/eyilcmr1/index.m3u8 大英雄-19");
+command.exec("add -i https://wnys1.com/20211030/5e07n7pz/index.m3u8 大英雄-20");
+
+command.exec("add -i https://wnys1.com/20211102/76p75u30/index.m3u8 大英雄-21");
+command.exec("add -i https://wnys1.com/20211102/9ixy31ik/index.m3u8 大英雄-22");
+command.exec("add -i https://wnys1.com/20211102/7vpbpmtv/index.m3u8 大英雄-23");
+command.exec("add -i https://wnys1.com/20211102/hdbmhenv/index.m3u8 大英雄-24");
+command.exec("add -i https://wnys1.com/20211102/8o8ec3nq/index.m3u8 大英雄-25");
+command.exec("add -i https://wnys1.com/20211102/24wclc41/index.m3u8 大英雄-26");
+command.exec("add -i https://wnys1.com/20211102/ihsgwcv7/index.m3u8 大英雄-27");
+command.exec("add -i https://wnys1.com/20211102/rluhd67b/index.m3u8 大英雄-28");
+command.exec("add -i https://wnys1.com/20211102/wg9ftfbo/index.m3u8 大英雄-29");
+command.exec("add -i https://wnys1.com/20211102/44clu4sf/index.m3u8 大英雄-30");
+
+command.exec("add -i https://wnys1.com/20211102/0b5sm3vn/index.m3u8 大英雄-31");
+command.exec("add -i https://wnys1.com/20211102/x280qy39/index.m3u8 大英雄-32");
+command.exec("add -i https://wnys1.com/20211102/tnksxzvm/index.m3u8 大英雄-33");
+command.exec("add -i https://wnys1.com/20211102/8xn5cpq0/index.m3u8 大英雄-34");
+command.exec("add -i https://wnys1.com/20211102/qdzvr5wf/index.m3u8 大英雄-35");
+command.exec("add -i https://wnys1.com/20211102/8spmvx4k/index.m3u8 大英雄-36");
+command.exec("add -i https://wnys1.com/20211102/hdeji8p1/index.m3u8 大英雄-37");
+command.exec("add -i https://wnys1.com/20211102/n1nwp8rf/index.m3u8 大英雄-38");
+command.exec("add -i https://wnys1.com/20211105/4sztq0tf/index.m3u8 大英雄-39");
+command.exec("add -i https://wnys1.com/20211105/dnembey5/index.m3u8 大英雄-40");
+
+command.exec("add -i https://wnys1.com/20211105/ya3b0gd2/index.m3u8 大英雄-41");
+command.exec("add -i https://wnys1.com/20211105/jhqd20cy/index.m3u8 大英雄-42");
+command.exec("add -i https://wnys1.com/20211105/ql1vi1p3/index.m3u8 大英雄-43");
+command.exec("add -i https://wnys1.com/20211105/0rq5uisq/index.m3u8 大英雄-44");
+command.exec("add -i https://wnys1.com/20211105/0hn7hpz0/index.m3u8 大英雄-45");
+command.exec("add -i https://wnys1.com/20211105/boghmk2n/index.m3u8 大英雄-46");
+command.exec("add -i https://wnys1.com/20211105/kz6dow5c/index.m3u8 大英雄-47");
+command.exec("add -i https://wnys1.com/20211105/kf3gtryr/index.m3u8 大英雄-48");
+command.exec("add -i https://wnys1.com/20211105/ntunwnun/index.m3u8 大英雄-49");
+command.exec("add -i https://wnys1.com/20211105/2dxga3v6/index.m3u8 大英雄-50");
+
+command.exec("add -i https://wnys1.com/20211105/troy0f6u/index.m3u8 大英雄-51");
+command.exec("add -i https://wnys1.com/20211105/jtr0s3nw/index.m3u8 大英雄-52");
