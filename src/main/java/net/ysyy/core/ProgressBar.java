@@ -34,7 +34,8 @@ public class ProgressBar implements StreamProgress {
     @Override
     public void progress(long total, long progressSize) {
         // 下载进度，百分比显示
-        System.out.print(String.format("%.02f", (double) progressSize / total * 100).concat("%\r"));
+        System.out.printf("%.02f%s [%.02fMB / %.02fMB]\r",
+                (double) progressSize / total * 100, "%", (double) progressSize / 1048576, (double) total / 1048576);
     }
 
     @Override
