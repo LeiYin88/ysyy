@@ -2,13 +2,14 @@ package net.ysyy.core.parser;
 
 import cn.hutool.core.io.FileUtil;
 import cn.hutool.core.lang.Assert;
-import net.ysyy.core.dto.M3u8;
+import net.ysyy.core.dto.M3U8;
 import org.springframework.stereotype.Component;
 
 import java.math.BigDecimal;
 import java.nio.charset.Charset;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
+import static net.ysyy.Constants.*;
 
 /**
  * 解析m3u8文件，并不健壮
@@ -20,49 +21,14 @@ import java.util.regex.Pattern;
 @SuppressWarnings("SpellCheckingInspection")
 public class M3u8FileParser {
 
-    final String HEADER = "#EXTM3U";
-
-    final String EXT_X_VERSION = "#EXT-X-VERSION";
-
-    final String EXT_X_TARGETDURATION = "#EXT-X-TARGETDURATION";
-
-    final String EXT_X_MEDIA_SEQUENCE = "#EXT-X-MEDIA-SEQUENCE";
-
-    final String EXT_X_ALLOW_CACHE = "#EXT-X-ALLOW-CACHE";
-
-    final String EXT_X_STREAM_INF = "#EXT-X-STREAM-INF";
-
-    final String ALLOW = "YES";
-
-    final String NOT_ALLOW = "NO";
-
-    final String EXT_X_KEY = "#EXT-X-KEY";
-
-    final String EXT_X_PLAYLIST_TYPE = "#EXT-X-PLAYLIST-TYPE";
-
-    final String EXTINF = "#EXTINF";
-
-    final String EXT_X_ENDLIST = "#EXT-X-ENDLIST";
-
-    final String TEMPLATE1 = "%s:\\s*(\\d+)\\s*";
-
-    final String TEMPLATE2 = "#EXT-X-KEY:METHOD=\\s*(\\S*)\\s*,\\s*URI=\"\\s*(\\S*)\\s*\"\\s*,\\s*IV=\\s*(\\S*)\\s*";
-
-    final String TEMPLATE3 = "#EXTINF:\\s*(\\d+\\.\\d+)\\s*,\\s*(\\S*)\\s*";
-
-    final String TEMPLATE4 = "%s:\\s*(\\S*)\\s*";
-
-    final char FLAG = '#';
-
-    public M3u8 parseOfFile(String path) {
+    public M3U8 parseOfFile(String path) {
         return parse(FileUtil.readString(path, Charset.defaultCharset()));
     }
 
-
-    public M3u8 parse(String content) {
+    public M3U8 parse(String content) {
         Assert.notNull(content, "Content cannot be null");
 
-        M3u8 m3u8 = null; // 最终解析的M3u8对象
+        M3U8 m3u8 = null; // 最终解析的M3u8对象
 
         char[] src = content.toCharArray();
 
@@ -77,15 +43,15 @@ public class M3u8FileParser {
                             .replace("\r", "")
                             .replace("\n", ""); // 去除多余的\r\n
 
-                    parseNode:
+                    branch:
                     {
                         if (loaf.startsWith(HEADER)) {
                             if (m3u8 == null) {
-                                m3u8 = new M3u8();
-                                break parseNode;
+                                m3u8 = new M3U8();
+                                break branch;
                             }
 
-                            throw new IllegalStateException("M3u8 files can only have one header: " + HEADER);
+                            throw new IllegalStateException("M3U8 files can only have one header: " + HEADER);
                         }
 
                         Assert.notNull(m3u8, "The m3u8 file must contain a header: %s, and must be on the first line", HEADER);
@@ -96,7 +62,7 @@ public class M3u8FileParser {
                                     Integer.parseInt(
                                             match(String.format(TEMPLATE1, EXT_X_VERSION), loaf)
                                     ));
-                            break parseNode;
+                            break branch;
                         }
 
                         if (loaf.startsWith(EXT_X_TARGETDURATION)) {
@@ -104,7 +70,7 @@ public class M3u8FileParser {
                                     Integer.parseInt(
                                             match(String.format(TEMPLATE1, EXT_X_TARGETDURATION), loaf)
                                     ));
-                            break parseNode;
+                            break branch;
                         }
 
                         if (loaf.startsWith(EXT_X_MEDIA_SEQUENCE)) {
@@ -112,7 +78,7 @@ public class M3u8FileParser {
                                     Integer.parseInt(
                                             match(String.format(TEMPLATE1, EXT_X_MEDIA_SEQUENCE), loaf)
                                     ));
-                            break parseNode;
+                            break branch;
                         }
 
                         if (loaf.startsWith(EXT_X_KEY)) {
@@ -121,10 +87,10 @@ public class M3u8FileParser {
                                     .matcher(loaf);
 
                             if (matcher.find() && matcher.groupCount() == 3) {
-                                m3u8.setExtXKey(new M3u8.ExtXKey(
+                                m3u8.setExtXKey(new M3U8.ExtXKey(
                                         matcher.group(1), matcher.group(2), matcher.group(3)
                                 ));
-                                break parseNode;
+                                break branch;
                             }
 
                             throw new IllegalStateException(loaf + " is illegal");
@@ -136,8 +102,8 @@ public class M3u8FileParser {
                                     .matcher(loaf);
 
                             if (matcher.find() && matcher.groupCount() == 2) {
-                                m3u8.getSegments().add(new M3u8.Segment(new BigDecimal(matcher.group(1)), matcher.group(2)));
-                                break parseNode;
+                                m3u8.getSegments().add(new M3U8.Segment(new BigDecimal(matcher.group(1)), matcher.group(2)));
+                                break branch;
                             }
 
                             throw new IllegalStateException(loaf + " is illegal");
@@ -147,12 +113,12 @@ public class M3u8FileParser {
                             String match = match(String.format(TEMPLATE4, EXT_X_ALLOW_CACHE), loaf);
                             if (ALLOW.equals(match)) {
                                 m3u8.setExtXAllowCache(true);
-                                break parseNode;
+                                break branch;
                             }
 
                             if (NOT_ALLOW.equals(match)) {
                                 m3u8.setExtXAllowCache(false);
-                                break parseNode;
+                                break branch;
                             }
 
                             throw new IllegalStateException(match + " is illegal");
@@ -162,15 +128,15 @@ public class M3u8FileParser {
                             m3u8.setExtXPlayListType(
                                     match(String.format(TEMPLATE4, EXT_X_PLAYLIST_TYPE), loaf)
                             );
-                            break parseNode;
+                            break branch;
                         }
 
                         if (loaf.startsWith(EXT_X_STREAM_INF)) {
                             // TODO
-                            break parseNode;
+                            break branch;
                         }
 
-                        throw new IllegalStateException("Unknown Description: " + loaf);
+                        throw new IllegalStateException("Unsupported Description: " + loaf);
                     }
                 }
 
@@ -205,6 +171,6 @@ public class M3u8FileParser {
     }
 
     public static void main(String[] args) {
-        System.out.println(new M3u8FileParser().parseOfFile("D:\\code\\ysyy\\index.m3u8"));
+        System.out.println(new M3u8FileParser().parseOfFile("D:\\code\\ysyy\\test.m3u8"));
     }
 }

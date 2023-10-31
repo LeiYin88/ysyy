@@ -1,0 +1,4 @@
+# 前言
+编写过程中顺便熟悉HSQL以及Hibernate
+
+DAO层使用hibernate框架，持久化数据库使用轻量级的HSQL

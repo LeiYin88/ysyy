@@ -13,7 +13,7 @@ import java.util.List;
  * @since 2023/10/19 11:34 星期四
  */
 @Data
-public class M3u8 {
+public class M3U8 {
 
     @Data
     @AllArgsConstructor

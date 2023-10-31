@@ -1,6 +1,7 @@
 package net.ysyy.component;
 
 import net.ysyy.core.CommandHandler;
+import org.springframework.beans.factory.ObjectProvider;
 import org.springframework.stereotype.Component;
 
 import javax.annotation.Resource;

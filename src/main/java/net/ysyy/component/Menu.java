@@ -28,11 +28,11 @@ public class Menu {
 
     @SuppressWarnings("ConfusingMainMethod")
     public void main() {
-        System.out.println("search\t\t\t\t\t(Search for the video you want to watch)");
-        System.out.println("add\t\t\t\t\t\t(Add your favorite videos)");
-        System.out.println("delete\t\t\t\t\t(Delete videos you don't like)");
-        System.out.println("play\t\t\t\t\t(Play Video)");
-        System.out.println("clear\t\t\t\t\t(Clear console contents)");
+        System.out.println("search\t\t\t(Search for the video you want to watch)");
+        System.out.println("add\t\t\t(Add your favorite videos)");
+        System.out.println("delete\t\t\t(Delete videos you don't like)");
+        System.out.println("play\t\t\t(Play Video)");
+        System.out.println("clear\t\t\t(Clear console contents)");
         System.out.println("help <command> | --all\t(View command options or view all commands)");
     }
 

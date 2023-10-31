@@ -3,7 +3,7 @@ package net.ysyy.core.downloader;
 import cn.hutool.http.HttpDownloader;
 import net.ysyy.core.ProgressBar;
 import net.ysyy.core.command.AddCommandArgs;
-import net.ysyy.core.dto.M3u8;
+import net.ysyy.core.dto.M3U8;
 import net.ysyy.core.parser.M3u8FileParser;
 import net.ysyy.util.TSCombiner;
 import org.springframework.beans.factory.InitializingBean;
@@ -45,7 +45,7 @@ public class IndexDownloader implements InitializingBean, Downloader<AddCommandA
                         false,
                         new ProgressBar(args.getIndexUrl()));
 
-                M3u8 m3u8 = m3u8FileParser.parse(outputStream.toString());
+                M3U8 m3u8 = m3u8FileParser.parse(outputStream.toString());
                 String downloadAbsolutePath = downloadPath.getAbsolutePath();
 
 
@@ -59,7 +59,7 @@ public class IndexDownloader implements InitializingBean, Downloader<AddCommandA
                 int i = 0;
                 StringBuilder sb = new StringBuilder();
                 int l = m3u8.getSegments().size();
-                for (M3u8.Segment segment : m3u8.getSegments()) {
+                for (M3U8.Segment segment : m3u8.getSegments()) {
                     sb.append(downloadAbsolutePath).append(File.separator).append(i).append(".ts");
 
                     String uriOrUrl = segment.getUrl();
